@@ -1,0 +1,9 @@
+transformers
+chromadb
+sentence-transformers
+langchain_community
+langchain-text-splitters
+pypdf
+gradio
+tqdm
+accelerate
