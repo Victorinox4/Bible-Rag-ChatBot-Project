@@ -9,7 +9,7 @@ from tqdm import tqdm
 
 # Config
 PDF_PATH         = "Bible_english.pdf"
-DB_PATH          = "./chroma_db"
+DB_PATH          = "./my_db.db"
 COLLECTION_NAME  = "bible_rag"
 EMBEDDING_MODEL  = "all-mpnet-base-v2" 
 LLM_MODEL        = "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
@@ -36,26 +36,31 @@ def emb_text(text):
     return emb_model.encode([text], normalize_embeddings=True).tolist()[0]
 
 #3 ChromaDB
-print("Setting up ChromaDB...")
+print("Loading ChromaDB collection...")
 client = PersistentClient(path=DB_PATH)
-existing = [c.name for c in client.list_collections()]
+collection = client.get_collection(COLLECTION_NAME)
+print(f"Loaded — {collection.count()} chunks")
 
-if COLLECTION_NAME in existing:
-    collection = client.get_collection(COLLECTION_NAME)
-    print(f"Reloaded collection — {collection.count()} chunks")
-else:
-    collection = client.create_collection(COLLECTION_NAME)
-    batch_docs, embeddings, ids = [], [], []
-    for i, line in enumerate(tqdm(text_lines, desc="Embedding")):
-        batch_docs.append(line)
-        embeddings.append(emb_text(line))
-        ids.append(str(i))
-        if len(batch_docs) == 500:
-            collection.add(documents=batch_docs, embeddings=embeddings, ids=ids)
-            batch_docs, embeddings, ids = [], [], []
-    if batch_docs:
-        collection.add(documents=batch_docs, embeddings=embeddings, ids=ids)
-    print(f"Collection built — {collection.count()} chunks")
+#print("Setting up ChromaDB...")
+#client = PersistentClient(path=DB_PATH)
+#existing = [c.name for c in client.list_collections()]
+
+#if COLLECTION_NAME in existing:
+#    collection = client.get_collection(COLLECTION_NAME)
+#    print(f"Reloaded collection — {collection.count()} chunks")
+#else:
+#    collection = client.create_collection(COLLECTION_NAME)
+#    batch_docs, embeddings, ids = [], [], []
+#    for i, line in enumerate(tqdm(text_lines, desc="Embedding")):
+#        batch_docs.append(line)
+#        embeddings.append(emb_text(line))
+#        ids.append(str(i))
+#        if len(batch_docs) == 500:
+#            collection.add(documents=batch_docs, embeddings=embeddings, ids=ids)
+#            batch_docs, embeddings, ids = [], [], []
+#    if batch_docs:
+#        collection.add(documents=batch_docs, embeddings=embeddings, ids=ids)
+#    print(f"Collection built — {collection.count()} chunks")
 
 #4 LLM
 print("Loading LLM...")
@@ -121,4 +126,4 @@ with gr.Blocks(title="Bible RAG") as demo:
     msg_box.submit(chat_fn, [msg_box, chatbot], [msg_box, chatbot])
     clear_btn.click(lambda: ([], ""), outputs=[chatbot, msg_box])
 
-demo.launch() 
+demo.launch()  # no share=True needed on Spaces
