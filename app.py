@@ -101,13 +101,17 @@ def retrieve_context(question):
 def generate_answer(question):
     context = retrieve_context(question)
     
-    messages = [
-        {"role": "system", "content": "You are a biblical scholar assistant. Answer the question using only the provided Bible passages."},
-        {"role": "user", "content": f"Passages:\n{context}\n\nQuestion: {question}"}
-    ]
+    prompt = PROMPT_TEMPLATE.format(context=context, question=question)
     
-    output = llm_pipe(messages, truncation=True, max_length=2048)[0]
-    answer = output["generated_text"][-1]["content"].strip()
+    # Apply chat template to convert string to the format the model expects
+    inputs = llm_pipe.tokenizer.apply_chat_template(
+        [{"role": "user", "content": prompt}],
+        tokenize=False,
+        add_generation_prompt=True
+    )
+    
+    output = llm_pipe(inputs, truncation=True, max_length=2048)[0]
+    answer = output["generated_text"][len(inputs):].strip()
     
     return answer
 
