@@ -103,21 +103,24 @@ def generate_answer(question):
     
     prompt = PROMPT_TEMPLATE.format(context=context, question=question)
     
+    # Truncate input tokens manually
     inputs = llm_pipe.tokenizer(
         prompt,
         truncation=True,
-        max_length=1900, 
+        max_length=1900,
         return_tensors="pt"
     )
-
     truncated_prompt = llm_pipe.tokenizer.decode(
         inputs["input_ids"][0],
-        skip_special_tokens=True
+        skip_special_tokens=False  # keep special tokens so template stays intact
     )
-
-    output = llm_pipe(truncated_prompt)[0]
-    answer = output["generated_text"][len(inputs):].strip()
     
+    output = llm_pipe(
+        truncated_prompt,
+        return_full_text=False,  # only return the new generated text, not the prompt
+    )[0]
+    
+    answer = output["generated_text"].strip()
     return answer
 
 #6 Gradio
