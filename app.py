@@ -109,7 +109,7 @@ def generate_answer(question):
     inputs = llm_pipe.tokenizer(
         prompt,
         truncation=True,
-        max_length=1900,
+        max_length=3000,
         return_tensors="pt"
     )
     truncated_prompt = llm_pipe.tokenizer.decode(
