@@ -4,7 +4,8 @@ import gradio as gr
 #from langchain_text_splitters import RecursiveCharacterTextSplitter
 from sentence_transformers import SentenceTransformer
 from chromadb import PersistentClient
-from transformers import pipeline
+from transformers import pipeline, AutoTokenizer
+
 #from tqdm import tqdm
 
 # Config
@@ -64,6 +65,8 @@ print(f"Loaded — {collection.count()} chunks")
 
 #4 LLM
 print("Loading LLM...")
+tokenizer = AutoTokenizer.from_pretrained(LLM_MODEL)
+
 llm_pipe = pipeline(
     "text-generation",
     model=LLM_MODEL,
@@ -72,6 +75,7 @@ llm_pipe = pipeline(
     do_sample=True,
     return_full_text = False,
     repetition_penalty=1.2,
+    eos_token_id=tokenizer.encode(".")[-1],
 )
 print("LLM ready")
 
