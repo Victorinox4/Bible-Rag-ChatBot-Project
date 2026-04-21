@@ -70,6 +70,8 @@ llm_pipe = pipeline(
     max_new_tokens=200,
     temperature=0.3,
     do_sample=True,
+    return_full_text = False,
+    repetition_penalty=1.2,
 )
 print("LLM ready")
 
@@ -115,10 +117,7 @@ def generate_answer(question):
         skip_special_tokens=False  # keep special tokens so template stays intact
     )
     
-    output = llm_pipe(
-        truncated_prompt,
-        return_full_text=False,  # only return the new generated text, not the prompt
-    )[0]
+    output = llm_pipe(truncated_prompt)[0]
     
     answer = output["generated_text"].strip()
     return answer
