@@ -115,7 +115,7 @@ def generate_answer(question):
         skip_special_tokens=True
     )
 
-    output = llm_pipe(truncated_prompt, max_length=2048)[0]
+    output = llm_pipe(truncated_prompt)[0]
     answer = output["generated_text"][len(inputs):].strip()
     
     return answer
@@ -125,12 +125,13 @@ def chat_fn(message, history):
     if not message.strip():
         return "", history
     answer = generate_answer(message)
-    history.append((message, answer))
+    history.append({"role": "user", "content": message})
+    history.append({"role": "assistant", "content": answer})
     return "", history
 
 with gr.Blocks(title="Bible RAG") as demo:
     gr.Markdown("# 📖 Bible Q&A — RAG System\n*Powered by TinyLlama + ChromaDB*")
-    chatbot  = gr.Chatbot(height=450)
+    chatbot = gr.Chatbot(height=450, type="messages")
     msg_box  = gr.Textbox(placeholder="Ask a question about the Bible…", lines=2)
     with gr.Row():
         send_btn  = gr.Button("Send", variant="primary")
