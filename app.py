@@ -10,7 +10,7 @@ from transformers import pipeline
 # Config
 PDF_PATH         = "Bible_english.pdf"
 DB_PATH          = "./my_db.db"
-COLLECTION_NAME  = "bible_rag"
+COLLECTION_NAME  = "rag_collection"
 EMBEDDING_MODEL  = "all-mpnet-base-v2" 
 LLM_MODEL        = "TinyLlama/TinyLlama-1.1B-Chat-v1.0"
 CHUNK_SIZE       = 1500
