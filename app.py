@@ -66,6 +66,8 @@ print(f"Loaded — {collection.count()} chunks")
 #4 LLM
 print("Loading LLM...")
 tokenizer = AutoTokenizer.from_pretrained(LLM_MODEL)
+user_token_id = tokenizer.encode("<|user|>")[-1]
+period_token_id = tokenizer.encode(".")[-1]
 
 llm_pipe = pipeline(
     "text-generation",
@@ -75,7 +77,7 @@ llm_pipe = pipeline(
     do_sample=True,
     return_full_text = False,
     repetition_penalty=1.2,
-    eos_token_id=tokenizer.encode(".")[-1],
+    eos_token_id=[period_token_id, user_token_id],
 )
 print("LLM ready")
 
