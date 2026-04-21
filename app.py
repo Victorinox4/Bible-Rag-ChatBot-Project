@@ -103,14 +103,19 @@ def generate_answer(question):
     
     prompt = PROMPT_TEMPLATE.format(context=context, question=question)
     
-    # Apply chat template to convert string to the format the model expects
-    inputs = llm_pipe.tokenizer.apply_chat_template(
-        [{"role": "user", "content": prompt}],
-        tokenize=False,
-        add_generation_prompt=True
+    inputs = llm_pipe.tokenizer(
+        prompt,
+        truncation=True,
+        max_length=1900, 
+        return_tensors="pt"
     )
-    
-    output = llm_pipe(inputs, truncation=True, max_length=2048)[0]
+
+    truncated_prompt = llm_pipe.tokenizer.decode(
+        inputs["input_ids"][0],
+        skip_special_tokens=True
+    )
+
+    output = llm_pipe(truncated_prompt, max_length=2048)[0]
     answer = output["generated_text"][len(inputs):].strip()
     
     return answer
