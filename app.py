@@ -1,11 +1,11 @@
 import os
 import gradio as gr
-from langchain_community.document_loaders import PyPDFLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+#from langchain_community.document_loaders import PyPDFLoader
+#from langchain_text_splitters import RecursiveCharacterTextSplitter
 from sentence_transformers import SentenceTransformer
 from chromadb import PersistentClient
 from transformers import pipeline
-from tqdm import tqdm
+#from tqdm import tqdm
 
 # Config
 PDF_PATH         = "Bible_english.pdf"
@@ -18,15 +18,15 @@ CHUNK_OVERLAP    = 500
 N_RESULTS        = 3
 
 #1 Load and chunk
-print("Loading PDF...")
-loader   = PyPDFLoader(PDF_PATH)
-docs     = loader.load()
-splitter = RecursiveCharacterTextSplitter(
-    chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP
-)
-chunks     = splitter.split_documents(docs)
-text_lines = [c.page_content for c in chunks]
-print(f"{len(text_lines)} chunks created")
+#print("Loading PDF...")
+#loader   = PyPDFLoader(PDF_PATH)
+#docs     = loader.load()
+#splitter = RecursiveCharacterTextSplitter(
+#    chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP
+#)
+#chunks     = splitter.split_documents(docs)
+#text_lines = [c.page_content for c in chunks]
+#print(f"{len(text_lines)} chunks created")
 
 #2 Embedding model
 print("Loading embedding model...")
