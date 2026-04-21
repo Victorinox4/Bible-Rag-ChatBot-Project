@@ -125,7 +125,8 @@ def chat_fn(message, history):
     if not message.strip():
         return "", history
     answer = generate_answer(message)
-    history.append((message, answer))
+    history.append({"role": "user", "content": message})
+    history.append({"role": "assistant", "content": answer})
     return "", history
 
 with gr.Blocks(title="Bible RAG") as demo:
