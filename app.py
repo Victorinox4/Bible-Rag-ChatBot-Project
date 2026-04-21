@@ -91,11 +91,24 @@ def retrieve_context(question):
     context = "\n\n---\n\n".join(results["documents"][0])
     return context
 
-def generate_answer(question):
+#def generate_answer(question):
     context = retrieve_context(question)
     prompt  = PROMPT_TEMPLATE.format(context=context, question=question)
     output  = llm_pipe(prompt, truncation=True, max_length=2048)[0]
     answer  = output["generated_text"][len(prompt):].strip()
+    return answer
+
+def generate_answer(question):
+    context = retrieve_context(question)
+    
+    messages = [
+        {"role": "system", "content": "You are a biblical scholar assistant. Answer the question using only the provided Bible passages."},
+        {"role": "user", "content": f"Passages:\n{context}\n\nQuestion: {question}"}
+    ]
+    
+    output = llm_pipe(messages, truncation=True, max_length=2048)[0]
+    answer = output["generated_text"][-1]["content"].strip()
+    
     return answer
 
 #6 Gradio
