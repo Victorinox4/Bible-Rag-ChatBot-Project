@@ -121,4 +121,4 @@ with gr.Blocks(title="Bible RAG") as demo:
     msg_box.submit(chat_fn, [msg_box, chatbot], [msg_box, chatbot])
     clear_btn.click(lambda: ([], ""), outputs=[chatbot, msg_box])
 
-demo.launch()  # no share=True needed on Spaces
+demo.launch() 
