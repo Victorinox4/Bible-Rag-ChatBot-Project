@@ -1,5 +1,5 @@
 ---
-title: Gradio Chatbot
+title: BibleChatBot
 emoji: 💬
 colorFrom: yellow
 colorTo: purple
